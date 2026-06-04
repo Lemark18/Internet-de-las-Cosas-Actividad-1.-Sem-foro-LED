@@ -1,0 +1,38 @@
+Actividad 1: Semáforo LED
+// Definición de variables enteras para cada LED y su pin
+int ledRojo = 13;
+int ledAmarillo = 12;
+int ledVerde = 11;
+
+void setup() {
+  // Configuración de los pines como salidas
+  pinMode(ledRojo, OUTPUT);
+  pinMode(ledAmarillo, OUTPUT);
+  pinMode(ledVerde, OUTPUT);
+}
+
+void loop() {
+  // 1. Enciende el LED Rojo
+  digitalWrite(ledRojo, HIGH);
+  digitalWrite(ledAmarillo, LOW);
+  digitalWrite(ledVerde, LOW);
+  delay(3000); // Espera 1 segundos
+
+  // 2. Enciende el LED Amarillo
+  digitalWrite(ledRojo, LOW);
+  digitalWrite(ledAmarillo, HIGH);
+  digitalWrite(ledVerde, LOW);
+  delay(1000); // Espera 1 segundo
+
+  // 3. Enciende el LED Verde
+  digitalWrite(ledRojo, LOW);
+  digitalWrite(ledAmarillo, LOW);
+  digitalWrite(ledVerde, HIGH);
+  delay(3000); // Espera 1 segundos
+
+  // 4. Vuelve a encender el LED Amarillo antes de regresar al Rojo
+  digitalWrite(ledRojo, LOW);
+  digitalWrite(ledAmarillo, HIGH);
+  digitalWrite(ledVerde, LOW);
+  delay(1000); // Espera 1 segundo
+}
